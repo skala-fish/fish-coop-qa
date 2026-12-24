@@ -259,7 +259,7 @@ https://github.com/phosphor-icons/core
 이 폴더의 SVG는 Phosphor Icons(`@phosphor-icons/core` 2.1.1)에서 가져왔다. 라이선스는 MIT다(아래 전문).
 저장소 주소는 https://github.com/phosphor-icons/core 이고 자료는 `assets/regular`, `assets/bold`, `assets/fill`이다.
 원본을 고치지 않았고 파일 이름만 게임 쪽 이름으로 바꿨다(`coin.svg`는 `coins.svg`, `-bold`는 굵은 선, `-fill`은 채움).
-이름 대응표는 `../icons.ts`의 `phosphorOf`에 있다. 새 아이콘은 같은 패키지에서만 더한다.
+이름 대응표는 `../icons.ts`의 `phosphorOf`에 있다. 새 아이콘은 같은 패키지에서만 더한다(직접 그리지 않는다).
 
 ---
 
