@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="robots" content="noindex,nofollow" />
+    <meta name="build" content="b20126b6" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>냥붕 공장</title>
+    <link rel="icon" type="image/svg+xml" href="/fish-coop-qa/favicon.svg" />
+    <style>
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+        background: #1d2145;
+      }
+      #loading {
+        position: fixed;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        color: #fff6e3;
+        font: 500 18px/1.5 "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+        text-align: center;
+      }
+      body[data-ready="true"] #loading {
+        display: none;
+      }
+    </style>
+    <script type="module" crossorigin src="/fish-coop-qa/assets/coop-Dk4B8GFJ.js"></script>
+    <link rel="stylesheet" crossorigin href="/fish-coop-qa/assets/coop-DLIIYP5G.css">
+  </head>
+  <body>
+    <div id="app"></div>
+    <div id="loading"><p id="loading-note">공장 불 켜는 중</p></div>
+    <script>
+      // 30초 동안 진행이 없거나 묶음을 못 받으면 알린다(게임 코드가 뜨기 전에도 돈다)
+      (function () {
+        var en = false;
+        try {
+          var saved = new URLSearchParams(location.search).get("lang") || localStorage.getItem("ovenfish.lang.v1");
+          en = saved ? saved === "en" : (navigator.language || "ko").toLowerCase().indexOf("ko") !== 0;
+        } catch (e) {}
+        var note = document.getElementById("loading-note");
+        if (en) {
+          document.documentElement.lang = "en";
+          document.title = "Nyangbung Factory";
+          note.textContent = "Lighting the stoves";
+        }
+        function fail() {
+          if (document.body.dataset.ready !== "true") note.textContent = en ? "Couldn't load the game. Please refresh" : "불러오지 못했어요. 새로 고침해 주세요";
+        }
+        window.addEventListener(
+          "error",
+          function (event) {
+            if (event.target && event.target.tagName === "SCRIPT") fail();
+          },
+          true,
+        );
+        setTimeout(fail, 30000);
+      })();
+    </script>
+  </body>
+</html>
